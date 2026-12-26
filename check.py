@@ -2,12 +2,14 @@ import requests, json, os, sys
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
-URL = "https://cfc.scenecinemas.com/home"
+URL = "https://scenecinemas.com/english/cfc"
 TOKEN = os.environ["TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
 FILE = "seen.json"
 
-html = requests.get(URL, timeout=20, headers={"User-Agent": "Mozilla/5.0"}).text
+r = requests.get(URL, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+html = r.text
+print(r.status_code, r.url, len(html), html.count("movie-details"))
 soup = BeautifulSoup(html, "html.parser")
 
 movies = {}
